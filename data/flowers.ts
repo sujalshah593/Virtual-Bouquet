@@ -1,0 +1,468 @@
+import { Flower, FlowerCategory, StudioStep } from "@/types/flower";
+
+export const FLOWER_CATEGORIES: FlowerCategory[] = [
+  "All Flowers",
+  "Romantic",
+  "Classic",
+  "Delicate",
+  "Bold",
+  "Seasonal",
+];
+
+export const FLOWERS: Flower[] = [
+  {
+    id: "garden-rose",
+    name: "Garden Rose",
+    botanicalName: "Rosa × centifolia",
+    category: "Romantic",
+    categories: ["Romantic", "Classic"],
+    description:
+      "Lush, ruffled petals arranged in a timeless spiral with a soft, velvety silhouette.",
+    meaning: "Deep affection & quiet devotion",
+    image: "/flowers/garden-rose.png",
+    defaultColor: "blush",
+    colors: [
+      { id: "blush", name: "Blush", hex: "#D68A94" },
+      {
+        id: "red",
+        name: "Red",
+        hex: "#A83B48",
+        cssFilter: "saturate(1.55) brightness(0.84) hue-rotate(-8deg)",
+      },
+      {
+        id: "ivory",
+        name: "Ivory",
+        hex: "#F2EAE1",
+        cssFilter: "saturate(0.18) brightness(1.14)",
+      },
+      {
+        id: "peach",
+        name: "Peach",
+        hex: "#E8A68C",
+        cssFilter: "hue-rotate(24deg) saturate(1.15) brightness(1.04)",
+      },
+      {
+        id: "pink",
+        name: "Pink",
+        hex: "#E38FA8",
+        cssFilter: "saturate(1.25) hue-rotate(-6deg)",
+      },
+    ],
+  },
+  {
+    id: "tulip",
+    name: "Tulip",
+    botanicalName: "Tulipa gesneriana",
+    category: "Classic",
+    categories: ["Classic", "Seasonal"],
+    description:
+      "Graceful, cup-shaped blooms perched on smooth stems for effortless spring poise.",
+    meaning: "Warmth & thoughtful beginnings",
+    image: "/flowers/tulip.png",
+    defaultColor: "pink",
+    colors: [
+      { id: "pink", name: "Pink", hex: "#E38F84" },
+      {
+        id: "yellow",
+        name: "Yellow",
+        hex: "#EED078",
+        cssFilter: "hue-rotate(38deg) saturate(1.3) brightness(1.08)",
+      },
+      {
+        id: "white",
+        name: "White",
+        hex: "#F6F1EA",
+        cssFilter: "saturate(0.15) brightness(1.16)",
+      },
+      {
+        id: "purple",
+        name: "Purple",
+        hex: "#986399",
+        cssFilter: "hue-rotate(-58deg) saturate(1.15) brightness(0.92)",
+      },
+      {
+        id: "red",
+        name: "Red",
+        hex: "#BA4448",
+        cssFilter: "hue-rotate(-14deg) saturate(1.55) brightness(0.9)",
+      },
+    ],
+  },
+  {
+    id: "daisy",
+    name: "Daisy",
+    botanicalName: "Bellis perennis",
+    category: "Classic",
+    categories: ["Classic", "Delicate"],
+    description:
+      "Crisp radiating petals around a sunlit golden disc, bringing lightness to any bundle.",
+    meaning: "Cheerfulness & gentle sincerity",
+    image: "/flowers/daisy.png",
+    defaultColor: "white",
+    colors: [
+      { id: "white", name: "White", hex: "#FBF8F3" },
+      {
+        id: "yellow",
+        name: "Yellow",
+        hex: "#F0CE75",
+        cssFilter: "sepia(0.55) saturate(1.8) hue-rotate(8deg) brightness(1.03)",
+      },
+      {
+        id: "pink",
+        name: "Pink",
+        hex: "#F0C4CA",
+        cssFilter: "sepia(0.38) saturate(1.7) hue-rotate(-32deg) brightness(1.0)",
+      },
+    ],
+  },
+  {
+    id: "sunflower",
+    name: "Sunflower",
+    botanicalName: "Helianthus annuus",
+    category: "Bold",
+    categories: ["Bold", "Seasonal"],
+    description:
+      "Radiant amber-gold petals framing a textured espresso center that anchors the bouquet.",
+    meaning: "Adoration & steady warmth",
+    image: "/flowers/sunflower.png",
+    defaultColor: "gold",
+    colors: [
+      { id: "gold", name: "Harvest Gold", hex: "#E4AC3E" },
+      {
+        id: "terracotta",
+        name: "Terracotta",
+        hex: "#C96E4B",
+        cssFilter: "hue-rotate(-24deg) saturate(1.15) brightness(0.92)",
+      },
+    ],
+  },
+  {
+    id: "lily",
+    name: "Lily",
+    botanicalName: "Lilium candidum",
+    category: "Romantic",
+    categories: ["Romantic", "Classic"],
+    description:
+      "Sculptural six-pointed star blooms with sweeping, arched petals and delicate stamens.",
+    meaning: "Grace & heartfelt admiration",
+    image: "/flowers/lily.png",
+    defaultColor: "alabaster",
+    colors: [
+      { id: "alabaster", name: "Alabaster", hex: "#FAF6F0" },
+      {
+        id: "soft-rose",
+        name: "Soft Rose",
+        hex: "#DF9AA5",
+        cssFilter: "sepia(0.32) saturate(1.5) hue-rotate(-32deg)",
+      },
+      {
+        id: "apricot",
+        name: "Apricot",
+        hex: "#E8B18E",
+        cssFilter: "sepia(0.4) saturate(1.4) hue-rotate(-10deg)",
+      },
+    ],
+  },
+  {
+    id: "lavender",
+    name: "Lavender",
+    botanicalName: "Lavandula angustifolia",
+    category: "Delicate",
+    categories: ["Delicate", "Seasonal"],
+    description:
+      "Slender spires of tiny violet-mauve florets that add height, texture, and calm.",
+    meaning: "Serenity & quiet grace",
+    image: "/flowers/lavender.png",
+    defaultColor: "lilac",
+    colors: [
+      { id: "lilac", name: "French Lilac", hex: "#9C84B5" },
+      {
+        id: "deep-violet",
+        name: "Deep Violet",
+        hex: "#735A8C",
+        cssFilter: "saturate(1.3) brightness(0.88)",
+      },
+    ],
+  },
+  {
+    id: "carnation",
+    name: "Carnation",
+    botanicalName: "Dianthus caryophyllus",
+    category: "Classic",
+    categories: ["Classic", "Romantic"],
+    description:
+      "Softly scalloped, ruffled blooms that bring lush fullness and vintage charm.",
+    meaning: "Fondness & enduring gratitude",
+    image: "/flowers/carnation.png",
+    defaultColor: "antique-pink",
+    colors: [
+      { id: "antique-pink", name: "Antique Pink", hex: "#D9929B" },
+      {
+        id: "peach",
+        name: "Peach Linen",
+        hex: "#E6AC93",
+        cssFilter: "hue-rotate(22deg) saturate(1.1) brightness(1.04)",
+      },
+      {
+        id: "porcelain",
+        name: "Porcelain",
+        hex: "#F4EDE7",
+        cssFilter: "saturate(0.2) brightness(1.12)",
+      },
+      {
+        id: "burgundy",
+        name: "Burgundy",
+        hex: "#8F3D4B",
+        cssFilter: "saturate(1.5) brightness(0.76) hue-rotate(-10deg)",
+      },
+    ],
+  },
+  {
+    id: "orchid",
+    name: "Orchid",
+    botanicalName: "Phalaenopsis",
+    category: "Romantic",
+    categories: ["Romantic", "Bold"],
+    description:
+      "Poised, symmetrical moth blooms with a painterly lip and modern botanical elegance.",
+    meaning: "Rare beauty & refined thought",
+    image: "/flowers/orchid.png",
+    defaultColor: "pearl-blush",
+    colors: [
+      { id: "pearl-blush", name: "Pearl Blush", hex: "#E7CDD3" },
+      {
+        id: "mauve",
+        name: "Mauve Orchid",
+        hex: "#C586A6",
+        cssFilter: "saturate(1.5) brightness(0.95)",
+      },
+      {
+        id: "ivory",
+        name: "Pure Ivory",
+        hex: "#F6F1EA",
+        cssFilter: "saturate(0.2) brightness(1.08)",
+      },
+    ],
+  },
+  {
+    id: "peony",
+    name: "Peony",
+    botanicalName: "Paeonia lactiflora",
+    category: "Romantic",
+    categories: ["Romantic", "Seasonal", "Bold"],
+    description:
+      "Generous, cloud-like layers of silk-soft petals that create a romantic focal point.",
+    meaning: "Joy, romance & good fortune",
+    image: "/flowers/peony.png",
+    defaultColor: "crimson",
+    colors: [
+      { id: "crimson", name: "Crimson Peony", hex: "#B92831" },
+      {
+        id: "petal-pink",
+        name: "Petal Pink",
+        hex: "#E69AA8",
+        cssFilter: "hue-rotate(-14deg) saturate(0.72) brightness(1.22)",
+      },
+      {
+        id: "coral",
+        name: "Coral Charm",
+        hex: "#E27D6E",
+        cssFilter: "hue-rotate(16deg) saturate(0.95) brightness(1.14)",
+      },
+    ],
+  },
+  {
+    id: "babys-breath",
+    name: "Baby's Breath",
+    botanicalName: "Gypsophila paniculata",
+    category: "Delicate",
+    categories: ["Delicate", "Classic"],
+    description:
+      "Airy, branching clusters of tiny star-like blossoms that soften and unify the arrangement.",
+    meaning: "Tenderness & lasting affection",
+    image: "/flowers/babys-breath.png",
+    defaultColor: "cloud-white",
+    colors: [
+      { id: "cloud-white", name: "Cloud White", hex: "#F7F4EE" },
+      {
+        id: "blush-mist",
+        name: "Blush Mist",
+        hex: "#F2DADA",
+        cssFilter: "sepia(0.35) saturate(1.4) hue-rotate(-30deg)",
+      },
+    ],
+  },
+  {
+    id: "hydrangea",
+    name: "Hydrangea",
+    botanicalName: "Hydrangea macrophylla",
+    category: "Bold",
+    categories: ["Bold", "Seasonal", "Classic"],
+    description:
+      "Voluminous cloud-like globes of clustered florets that give structure and abundance.",
+    meaning: "Heartfelt gratitude & abundance",
+    image: "/flowers/hydrangea.png",
+    defaultColor: "periwinkle-blue",
+    colors: [
+      { id: "periwinkle-blue", name: "Periwinkle Blue", hex: "#7C9BE0" },
+      {
+        id: "lavender-mist",
+        name: "Lavender Mist",
+        hex: "#A88FD8",
+        cssFilter: "hue-rotate(36deg) saturate(0.95)",
+      },
+      {
+        id: "blush-pink",
+        name: "Blush Pink",
+        hex: "#DF9FB8",
+        cssFilter: "hue-rotate(105deg) saturate(0.85) brightness(1.05)",
+      },
+    ],
+  },
+  {
+    id: "ranunculus",
+    name: "Ranunculus",
+    botanicalName: "Ranunculus asiaticus",
+    category: "Romantic",
+    categories: ["Romantic", "Seasonal"],
+    description:
+      "Vibrant, paper-thin petals surrounding a sculptural dark crown for striking warmth.",
+    meaning: "Radiant charm & admiration",
+    image: "/flowers/ranunculus.png",
+    defaultColor: "scarlet",
+    colors: [
+      { id: "scarlet", name: "Scarlet", hex: "#DF352E" },
+      {
+        id: "apricot-gold",
+        name: "Apricot Gold",
+        hex: "#E88B4D",
+        cssFilter: "hue-rotate(28deg) saturate(0.95) brightness(1.08)",
+      },
+      {
+        id: "rose-berry",
+        name: "Rose Berry",
+        hex: "#C94D7C",
+        cssFilter: "hue-rotate(-24deg) saturate(0.9)",
+      },
+    ],
+  },
+  {
+    id: "anemone",
+    name: "Anemone",
+    botanicalName: "Anemone coronaria",
+    category: "Bold",
+    categories: ["Bold", "Seasonal"],
+    description:
+      "Dramatic cupped petals cradling a velvety midnight center for editorial contrast.",
+    meaning: "Anticipation & quiet strength",
+    image: "/flowers/anemone.png",
+    defaultColor: "poppy-red",
+    colors: [
+      { id: "poppy-red", name: "Poppy Red", hex: "#C83228" },
+      {
+        id: "plum",
+        name: "Deep Plum",
+        hex: "#8A3E78",
+        cssFilter: "hue-rotate(-52deg) saturate(0.85)",
+      },
+      {
+        id: "blush-coral",
+        name: "Coral Blush",
+        hex: "#E27D73",
+        cssFilter: "hue-rotate(12deg) saturate(0.75) brightness(1.15)",
+      },
+    ],
+  },
+  {
+    id: "chrysanthemum",
+    name: "Chrysanthemum",
+    botanicalName: "Chrysanthemum morifolium",
+    category: "Seasonal",
+    categories: ["Seasonal", "Bold"],
+    description:
+      "Dense, overlapping petals with a sunny golden heart that brings rich autumn texture.",
+    meaning: "Joy, longevity & fidelity",
+    image: "/flowers/chrysanthemum.png",
+    defaultColor: "royal-violet",
+    colors: [
+      { id: "royal-violet", name: "Royal Violet", hex: "#7646BA" },
+      {
+        id: "berry-rose",
+        name: "Berry Rose",
+        hex: "#B54E8C",
+        cssFilter: "hue-rotate(48deg) saturate(0.95)",
+      },
+      {
+        id: "amber-rust",
+        name: "Amber Rust",
+        hex: "#C56B45",
+        cssFilter: "hue-rotate(112deg) saturate(0.9) brightness(1.05)",
+      },
+    ],
+  },
+  {
+    id: "sweet-pea",
+    name: "Sweet Pea",
+    botanicalName: "Lathyrus odoratus",
+    category: "Delicate",
+    categories: ["Delicate", "Romantic"],
+    description:
+      "Fluttering, translucent butterfly petals with a soft gradient of rose, cream, and magenta.",
+    meaning: "Blissful pleasure & kind wishes",
+    image: "/flowers/sweet-pea.png",
+    defaultColor: "rose-bicolor",
+    colors: [
+      { id: "rose-bicolor", name: "Rose Bicolor", hex: "#D65E9B" },
+      {
+        id: "lavender-pink",
+        name: "Lavender Pink",
+        hex: "#B785C8",
+        cssFilter: "hue-rotate(-28deg) saturate(0.9)",
+      },
+      {
+        id: "peach-cream",
+        name: "Peach Cream",
+        hex: "#E6A58A",
+        cssFilter: "hue-rotate(36deg) saturate(0.85) brightness(1.06)",
+      },
+    ],
+  },
+];
+
+export const STUDIO_STEPS: StudioStep[] = [
+  {
+    id: "flowers",
+    number: 1,
+    label: "Flowers",
+    description: "Choose your blooms and stem counts",
+    available: true,
+  },
+  {
+    id: "greenery",
+    number: 2,
+    label: "Greenery",
+    description: "Layer eucalyptus & botanical foliage",
+    available: true,
+  },
+  {
+    id: "shape",
+    number: 3,
+    label: "Shape",
+    description: "Customize silhouette & paper wrap",
+    available: true,
+  },
+  {
+    id: "card",
+    number: 4,
+    label: "Card",
+    description: "Write a personal greeting card",
+    available: true,
+  },
+  {
+    id: "share",
+    number: 5,
+    label: "Share",
+    description: "Preview & send your keepsake",
+    available: true,
+  },
+];
